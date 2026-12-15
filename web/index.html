@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>TESDA UTPRAS Program Registration Assistant · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> UTPRAS Registration <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your record is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">TVET training centres · Philippines</p>
+    <h1>TESDA UTPRAS program registration assistant</h1>
+    <p class="lede">Load the Training Regulation you are registering against, count what the shop actually holds, put your trainers forward, and see every gap — each one naming the requirement it came from. The tool ships no Training Regulation content: that document is yours to load, and the engine is what this tool brings.</p>
+    <div class="who">
+      <span class="pill">Private TVET centres, owners and registrars</span>
+      <span class="pill reg">TESDA UTPRAS · Training Regulations · NTTC</span>
+      <span class="pill">Runs on your machine · submits nothing</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <div class="field">
+      <label>Record status</label>
+      <p class="stampline" id="draft-stamp"></p>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="report" aria-pressed="true">Gaps</button>
+    <button type="button" data-tab="tr" aria-pressed="false">Training Regulation</button>
+    <button type="button" data-tab="programme" aria-pressed="false">Programme &amp; trainers</button>
+    <button type="button" data-tab="equipment" aria-pressed="false">Tools &amp; equipment</button>
+    <button type="button" data-tab="packet" aria-pressed="false">Document packet</button>
+    <button type="button" data-tab="bundle" aria-pressed="false">Submission bundle</button>
+    <button type="button" data-tab="data" aria-pressed="false">Centre &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── the gap report ───────── -->
+  <section class="card panel" id="panel-report">
+    <h2>What the record does not show met</h2>
+    <div id="report-headline"></div>
+    <h3 class="sub">What was checked, and what was not</h3>
+    <p class="hint">An area with nothing loaded against it was <strong>not checked</strong>. A short gap list below that line is not a clean bill of health — it is the length of the list you loaded.</p>
+    <div id="coverage"></div>
+    <h3 class="sub">Every gap, with the requirement it came from</h3>
+    <div id="gap-list"></div>
+    <p class="note">These are facts about your own record against the requirements you loaded. They are not a TESDA determination, and nothing here says a programme can or cannot be registered. This tool is not connected to any TESDA system, submits nothing, and makes nobody compliant, certified or eligible.</p>
+  </section>
+
+  <!-- ───────── the Training Regulation ───────── -->
+  <section class="card panel" id="panel-tr" hidden>
+    <h2>The Training Regulation you are registering against</h2>
+    <div class="note strong">
+      <p><strong>This tool holds no Training Regulation content and never will.</strong> A TR is a published document per qualification: its units of competency, its tools and equipment list and its trainer qualifications are printed in that document. An authoritative-looking wrong tools list with TESDA's name near it is far worse for a centre than an empty one the registrar has to fill in.</p>
+      <p>So you load it, from your own copy, and every line carries <strong>your own citation</strong> of where in that document it is printed. Every gap this tool raises then shows that citation.</p>
+    </div>
+
+    <div id="tr-stamp"></div>
+
+    <h3 class="sub">Where this data came from</h3>
+    <form id="tr-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="tr-qual">Qualification title <span class="hint">as printed on the TR</span></label>
+          <div class="inp"><input type="text" id="tr-qual" required></div>
+        </div>
+        <div class="field">
+          <label for="tr-code">TR code or reference <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="tr-code"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="tr-doc">What the document is called <span class="hint">required</span></label>
+        <div class="inp"><input type="text" id="tr-doc" required placeholder="TESDA Training Regulations for …"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="tr-ref">Where your copy came from <span class="hint">required — an office, a printed copy, a file</span></label>
+          <div class="inp"><input type="text" id="tr-ref" required></div>
+        </div>
+        <div class="field">
+          <label for="tr-prom">Date printed on it <span class="hint">in the document's own words</span></label>
+          <div class="inp"><input type="text" id="tr-prom"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="tr-by">Entered by</label>
+          <div class="inp"><input type="text" id="tr-by"></div>
+        </div>
+        <div class="field">
+          <label for="tr-on">Entered on</label>
+          <div class="inp"><input type="date" id="tr-on"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="tr-notes">Your note on this data <span class="hint">which pages each list was typed from, what is still missing</span></label>
+        <div class="inp"><input type="text" id="tr-notes"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save the TR details</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Units of competency</h3>
+    <p class="hint">As printed in your TR. The packet's curriculum is meant to cover these, and the nominal hours add to the programme's duration. A unit with no hours recorded is counted as missing, never as nought hours.</p>
+    <div id="tr-competencies"></div>
+    <form id="comp-form" class="addrow" autocomplete="off">
+      <div class="row4">
+        <div class="field"><label for="c-code">Code</label><div class="inp"><input type="text" id="c-code"></div></div>
+        <div class="field"><label for="c-title">Unit title</label><div class="inp"><input type="text" id="c-title" required></div></div>
+        <div class="field"><label for="c-group">Grouping <span class="hint">as the TR words it</span></label><div class="inp"><input type="text" id="c-group"></div></div>
+        <div class="field"><label for="c-hours">Nominal hours</label><div class="inp"><input type="number" id="c-hours" min="0" max="10000" step="1"></div></div>
+      </div>
+      <div class="field"><label for="c-cite">Where in the TR this is printed</label><div class="inp"><input type="text" id="c-cite" placeholder="e.g. the page or section of your copy"></div></div>
+      <div class="btnrow"><button class="btn ghost" type="submit">Add this unit</button></div>
+    </form>
+
+    <h3 class="sub">Tools, equipment and materials the TR asks for</h3>
+    <p class="hint">Copy each line as printed. The one that catches centres out is the <strong>ratio</strong> line — "one per five trainees" — because the printed quantity is small and looks met until it is multiplied by the class size.</p>
+    <div id="tr-equipment"></div>
+    <form id="equip-form" class="addrow" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="e-item">Item, as printed</label><div class="inp"><input type="text" id="e-item" required></div></div>
+        <div class="field">
+          <label for="e-category">Category <span class="hint">your own grouping</span></label>
+          <select id="e-category">
+            <option value="equipment">Equipment</option>
+            <option value="tool">Tool</option>
+            <option value="material">Material / consumable</option>
+            <option value="facility">Facility</option>
+          </select>
+        </div>
+      </div>
+      <div class="row4">
+        <div class="field"><label for="e-qty">Quantity <span class="hint">exact, e.g. 4 or 2.5</span></label><div class="inp"><input type="text" id="e-qty" required placeholder="1"></div></div>
+        <div class="field"><label for="e-unit">Unit <span class="hint">your own word</span></label><div class="inp"><input type="text" id="e-unit" placeholder="unit"></div></div>
+        <div class="field">
+          <label for="e-per">Written as</label>
+          <select id="e-per">
+            <option value="class">per class, whatever its size</option>
+            <option value="trainees">per so many trainees</option>
+          </select>
+        </div>
+        <div class="field"><label for="e-pertrainees">Per how many trainees</label><div class="inp"><input type="number" id="e-pertrainees" min="1" max="1000" step="1" value="5"></div></div>
+      </div>
+      <div class="field"><label for="e-cite">Where in the TR this line is printed</label><div class="inp"><input type="text" id="e-cite"></div></div>
+      <div class="field"><label for="e-note">Note <span class="hint">optional</span></label><div class="inp"><input type="text" id="e-note"></div></div>
+      <div class="btnrow"><button class="btn ghost" type="submit">Add this line</button></div>
+    </form>
+
+    <h3 class="sub">Trainer qualifications the TR requires</h3>
+    <p class="hint">Word for word from the TR. This tool does not decide whether a certificate answers one of these — your registrar does, and their name goes on the record.</p>
+    <div id="tr-trainerlines"></div>
+    <form id="tline-form" class="addrow" autocomplete="off">
+      <div class="field"><label for="tl-text">The requirement, word for word</label><div class="inp"><input type="text" id="tl-text" required></div></div>
+      <div class="field"><label for="tl-cite">Where in the TR it is printed</label><div class="inp"><input type="text" id="tl-cite"></div></div>
+      <div class="btnrow"><button class="btn ghost" type="submit">Add this requirement</button></div>
+    </form>
+
+    <h3 class="sub">Read it back against the document</h3>
+    <p class="hint">Every requirement in this tool is only as good as what was typed in. Until a named person has read each loaded line back against the Training Regulation itself, everything this tool prints is stamped DRAFT.</p>
+    <div class="row2">
+      <div class="field"><label for="tr-cfm-by">Read back by</label><div class="inp"><input type="text" id="tr-cfm-by"></div></div>
+      <div class="field"><label for="tr-cfm-on">On</label><div class="inp"><input type="date" id="tr-cfm-on"></div></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="tr-confirm">Confirm it matches the document</button>
+      <button class="btn ghost" type="button" id="tr-unconfirm">Withdraw that confirmation</button>
+    </div>
+
+    <h3 class="sub">Load or save the TR as a file</h3>
+    <p class="hint">One file per qualification. Loading the TR for a different qualification clears the equipment counts taken against the old one, because a count against a line that is no longer there is a number nobody can trace.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="tr-template" href="api/tr-template.json">Download the blank template</a>
+    </div>
+    <div class="field">
+      <label for="tr-file">Load a filled-in TR file</label>
+      <input type="file" id="tr-file" accept=".json,application/json">
+    </div>
+    <div class="btnrow"><button class="btn primary" type="button" id="tr-load">Load that file</button></div>
+  </section>
+
+  <!-- ───────── programme and trainers ───────── -->
+  <section class="card panel" id="panel-programme" hidden>
+    <h2>The programme as applied for</h2>
+    <form id="prog-form" autocomplete="off">
+      <div class="field">
+        <label for="p-qual">Qualification applied for <span class="hint">as it will be written on the application</span></label>
+        <div class="inp"><input type="text" id="p-qual"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="p-class">Trainees per class <span class="hint">every per-trainee ratio is worked against this</span></label>
+          <div class="inp"><input type="number" id="p-class" min="0" max="10000" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="p-submit">To be lodged on <span class="hint">the date a certificate has to be valid on</span></label>
+          <div class="inp"><input type="date" id="p-submit"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="p-starts">Programme starts</label>
+          <div class="inp"><input type="date" id="p-starts"></div>
+        </div>
+        <div class="field">
+          <label for="p-ends">Programme ends <span class="hint">a certificate has to cover this day too</span></label>
+          <div class="inp"><input type="date" id="p-ends"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="p-note">Note <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="p-note"></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save the programme</button></div>
+    </form>
+
+    <h3 class="sub">Trainers and their NTTC</h3>
+    <p class="hint">Copy the National TVET Trainers Certificate details from the certificate itself. <strong>This tool holds no validity period of its own</strong> and will not work the expiry date out — it reads it off the paper. A certificate with no expiry recorded is never read as valid.</p>
+    <div id="trainer-list"></div>
+    <form id="trainer-form" class="addrow" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="t-name">Trainer's name</label><div class="inp"><input type="text" id="t-name" required></div></div>
+        <div class="field"><label for="t-number">NTTC number <span class="hint">as printed</span></label><div class="inp"><input type="text" id="t-number"></div></div>
+      </div>
+      <div class="field"><label for="t-qual">What the NTTC is in <span class="hint">as printed on the certificate</span></label><div class="inp"><input type="text" id="t-qual"></div></div>
+      <div class="row2">
+        <div class="field"><label for="t-issued">Issued on</label><div class="inp"><input type="date" id="t-issued"></div></div>
+        <div class="field"><label for="t-until">Valid until <span class="hint">as printed; this tool does not work it out</span></label><div class="inp"><input type="date" id="t-until"></div></div>
+      </div>
+      <div class="field">
+        <label>Put forward for <span class="hint">which of the TR's trainer requirements this trainer answers — the registrar's own reading</span></label>
+        <div id="t-meets"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="t-asserted-by">Asserted by</label><div class="inp"><input type="text" id="t-asserted-by"></div></div>
+        <div class="field"><label for="t-asserted-on">On</label><div class="inp"><input type="date" id="t-asserted-on"></div></div>
+      </div>
+      <div class="field"><label for="t-note">Note <span class="hint">optional</span></label><div class="inp"><input type="text" id="t-note"></div></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save this trainer</button>
+        <button class="btn ghost" type="reset">Clear the form</button>
+      </div>
+      <p class="note">Saving a name already on the register updates that trainer. No certificate is ever uploaded or stored — record where the paper is kept under the document packet.</p>
+    </form>
+  </section>
+
+  <!-- ───────── tools and equipment ───────── -->
+  <section class="card panel" id="panel-equipment" hidden>
+    <h2>What the shop holds, against what the TR asks for</h2>
+    <p class="hint">Count in the TR's own unit. <strong>Nothing is converted between units</strong>: count in grams against a line in kilos and this tool refuses to subtract one from the other and says so, rather than producing a number.</p>
+    <div id="equip-counts"></div>
+  </section>
+
+  <!-- ───────── document packet ───────── -->
+  <section class="card panel" id="panel-packet" hidden>
+    <h2>The document packet</h2>
+    <div class="note strong" id="packet-notice"></div>
+    <div id="packet-list"></div>
+
+    <h3 class="sub">Add a document your office asks for</h3>
+    <form id="packet-form" class="addrow" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="k-title">Document</label><div class="inp"><input type="text" id="k-title" required></div></div>
+        <div class="field"><label for="k-folder">Folder in the bundle</label><select id="k-folder"></select></div>
+      </div>
+      <div class="field"><label for="k-note">Note <span class="hint">optional</span></label><div class="inp"><input type="text" id="k-note"></div></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Add it to the list</button></div>
+    </form>
+
+    <h3 class="sub">Check this list against your own office's list</h3>
+    <p class="hint">The four lines this tool starts you off with are <strong>its own working list</strong>, not a TESDA checklist. Until a named person has checked the list against what their own TESDA Provincial or District Office is asking for today, every output of this tool is stamped DRAFT.</p>
+    <div class="row2">
+      <div class="field"><label for="k-cfm-by">Checked by</label><div class="inp"><input type="text" id="k-cfm-by"></div></div>
+      <div class="field"><label for="k-cfm-on">On</label><div class="inp"><input type="date" id="k-cfm-on"></div></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="packet-confirm">Confirm the list against the office's</button>
+      <button class="btn ghost" type="button" id="packet-unconfirm">Withdraw that confirmation</button>
+    </div>
+  </section>
+
+  <!-- ───────── the bundle ───────── -->
+  <section class="card panel" id="panel-bundle" hidden>
+    <h2>The submission bundle</h2>
+    <div class="note strong" id="bundle-notice"></div>
+    <p class="hint">A working manifest: what goes in which folder, what has been gathered, what has not, and every gap with the requirement it came from. It is a sheet to carry to the office — this tool submits nothing and is connected to no TESDA system.</p>
+    <div class="btnrow">
+      <a class="btn primary" id="bundle-download" href="api/bundle.txt" download="utpras-bundle-manifest.txt">Download the manifest</a>
+      <button class="btn ghost" type="button" id="bundle-print">Print it</button>
+    </div>
+    <div id="bundle-layout"></div>
+    <h3 class="sub">The manifest</h3>
+    <pre id="bundle-preview"></pre>
+  </section>
+
+  <!-- ───────── centre and data ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>The centre, and where your data lives</h2>
+    <form id="centre-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="b-name">Centre name</label><div class="inp"><input type="text" id="b-name"></div></div>
+        <div class="field"><label for="b-registrar">Registrar <span class="hint">whoever is assembling this packet</span></label><div class="inp"><input type="text" id="b-registrar"></div></div>
+      </div>
+      <div class="field"><label for="b-address">Premises the programme would run at <span class="hint">a programme is registered for a place as well as a qualification</span></label><div class="inp"><input type="text" id="b-address"></div></div>
+      <div class="field"><label for="b-office">The TESDA office the application goes to <span class="hint">in your own words; this tool holds no list of offices</span></label><div class="inp"><input type="text" id="b-office"></div></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save the centre</button></div>
+    </form>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file, written with owner-only permissions and written atomically, so an interrupted write cannot corrupt what you already had. Back it up by copying that one file. It holds trainers' names and certificate numbers: <strong>it is readable by whoever can read that file on this machine, and by nobody else</strong>. No certificate is ever uploaded or stored — a document is a reference to where the paper is kept, and this tool never reads it.</p>
+    <pre id="data-file-full"></pre>
+
+    <h3 class="sub">What this tool does not do</h3>
+    <p class="hint">It is not connected to any TESDA system and never contacts one. There is no account, no telemetry, no update check and no third-party script or font. It submits nothing, registers nothing, and makes nobody compliant, certified or eligible. The addresses below are plain text for you to copy into your own browser.</p>
+    <pre>TESDA                      https://www.tesda.gov.ph
+
+Your TESDA Provincial or District Office is where the UTPRAS requirements
+this packet is checked against actually come from. Nothing typed here is
+checked against them.</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your record stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

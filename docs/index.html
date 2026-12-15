@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>TESDA UTPRAS Program Registration Assistant · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for Philippine TVET centres registering a programme under TESDA's UTPRAS: it checks the shop's tools and equipment against the Training Regulation's quantities and per-trainee ratios, checks every trainer's NTTC against the application date and the whole programme, and assembles a working submission bundle. It ships no Training Regulation content — the centre loads the TR it is registering against.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> UTPRAS Registration <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">TVET training centres · Philippines</p>
+    <h1>TESDA UTPRAS program registration assistant</h1>
+    <p class="lede">Registering a TVET programme stalls on three questions nobody can answer from a pile of paper: does the shop actually hold what the Training Regulation asks for, at the ratios it prints, for the class size applied for; does every trainer's NTTC cover the whole programme and not just the application date; and is the packet complete. This answers all three, and names the requirement behind every answer.</p>
+    <div class="who">
+      <span class="pill">Owners and registrars of private TVET centres</span>
+      <span class="pill reg">TESDA UTPRAS · Training Regulations · NTTC</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>It ships no Training Regulation content, on purpose</h2>
+    <p>A <strong>Training Regulation</strong> is a document TESDA promulgates for a qualification. Its units of competency, its list of tools, equipment and materials, and the trainer's qualifications it requires are published, specific, and different for every qualification. <strong>This tool contains none of them and never will.</strong></p>
+    <p>An authoritative-looking wrong tools list, with TESDA's name near it, is far worse for a training centre than an empty one the registrar has to fill in. The empty file costs an afternoon with the document. The wrong list costs a rejection — or worse, a programme delivered short of what it was registered on.</p>
+    <p>So the Training Regulation is <strong>yours to load, from your own copy</strong>, and every line you load carries <strong>your own citation</strong> of where in that document it is printed. Every gap the tool raises then shows that citation. Nothing in this tool asserts what any TR requires.</p>
+    <p>The tool is the <strong>engine</strong>: the ratio arithmetic, the certificate-date checks, the coverage accounting, and the refusal to let an empty answer read as a clean one. That is the part a centre cannot easily do by hand, and it is the part that is tested exhaustively.</p>
+
+    <h2>What it does</h2>
+
+    <p><strong>It works out the equipment requirement from the ratio, not from the printed number.</strong> This is the one that catches centres out. A TR line reading "one unit per five trainees" looks met by three units — until it is multiplied by a class of twenty, which needs four. The tool divides the class size by the ratio and <strong>rounds up</strong>, because a part group of trainees still needs the item: nineteen trainees at one per five need four, not three and four fifths. Every shortfall is reported with the arithmetic spelled out and the TR line it came from.</p>
+
+    <p><strong>It checks a trainer's NTTC against the whole programme, not just the application date.</strong> A National TVET Trainers Certificate that is valid when the packet is lodged and lapses in month four covers part of a programme and not the whole of it. A date-on-the-day check misses that completely. This tool reports it, by name, with the number of programme days left uncovered. A certificate with <em>no</em> expiry date recorded is never read as valid — the tool holds no validity period of its own and will not work the date out; it reads it off the paper.</p>
+
+    <p><strong>It does not decide whether a certificate answers a requirement.</strong> That reading belongs to the registrar and to TESDA, not to a program. What the tool records is which requirement the registrar <em>put each trainer forward for</em>, who asserted it, and on what date — and it raises a gap for any loaded requirement with nobody put forward for it.</p>
+
+    <p><strong>It counts what was not checked, out loud.</strong> Every area carries a coverage line: how many requirements there were to check against, and whether anything was checked at all. A TR with no equipment list loaded reports <em>"no TR data — nothing has been checked"</em>, never <em>"no gaps"</em>. An empty result that reads as all clear is the most dangerous thing a compliance tool can produce, and this one is built so that it cannot.</p>
+
+    <p><strong>It stamps everything DRAFT until two people-shaped things have happened:</strong> a named person has read every loaded TR line back against the document, and a named person has checked the document list against what their own TESDA office is asking for. Until both, the manifest says <code>DRAFT — NOT FOR SUBMISSION</code> and says why.</p>
+
+    <h2>A worked example</h2>
+    <p>A centre is registering a qualification for a class of <strong>20 trainees</strong>. From its own copy of the TR it loads one line of the tools and equipment list:</p>
+    <pre>Oven — 1 unit per 5 trainees          (printed at: the page of your copy)</pre>
+    <p>The shop holds <strong>three ovens</strong>. Counted against the printed quantity of one, that looks comfortable. The tool reports:</p>
+    <pre>[BLOCKING · equipment]  Oven: short 1 unit of 4
+
+  the TR asks for 1 unit per 5 trainees; 20 trainees make 4 such groups
+  (20 ÷ 5 rounded up), so 4 unit. 3 unit counted at the bakery shop.
+
+  Requirement: Oven — 1 unit per 5 trainees
+  Basis:       the page of your copy — Test Qualification NC II … entered
+               from: your own copy … NOT yet read back against the document
+               [UNVERIFIED]</pre>
+    <p>The same centre puts forward a trainer whose NTTC runs to <strong>30 September 2026</strong>, for a programme running <strong>1 July to 15 December 2026</strong>, lodged on <strong>1 June 2026</strong>. The certificate is valid on the day the packet goes in, so an expiry check against the lodging date passes. The tool reports:</p>
+    <pre>[BLOCKING · trainers]  Midway Trainer: NTTC runs to 2026-09-30 and the
+                       programme runs to 2026-12-15 — it covers the
+                       application but not the whole programme
+
+  NTTC NTTC-3 in … issued 2021-09-01 valid until 2026-09-30. Valid on the
+  packet date of 2026-06-01, then 76 of the programme's days from
+  2026-07-01 to 2026-12-15 are left uncovered.
+
+  Requirement: &lt;the TR trainer requirement, as you typed it&gt;</pre>
+    <p>And if that centre had loaded a TR with no equipment list in it at all, the equipment area would read <strong>NOT CHECKED</strong>, not <em>no gaps</em>.</p>
+
+    <h2>Who it's for</h2>
+    <p>Owners and registrars of <strong>private TVET and TESDA training centres in the Philippines</strong> — the ones without a compliance department, where the person assembling the UTPRAS packet also teaches, runs the shop, or both. It is written for one programme registration at a time: one qualification, one premises, one class size, one set of trainers.</p>
+
+    <h2>The rules it works with</h2>
+    <table class="breakdown">
+      <thead><tr><th>Named thing</th><th>What this tool does with it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TESDA</strong> — Technical Education and Skills Development Authority</td><td>Named as the authority a programme is registered with. This tool is connected to no TESDA system and submits nothing.</td></tr>
+        <tr><td><strong>UTPRAS</strong> — Unified TVET Program Registration and Accreditation System</td><td>Named as the registration process this packet is for. The tool holds no UTPRAS circular, form, fee, timeline or penalty figure, and asserts none.</td></tr>
+        <tr><td><strong>Training Regulations</strong></td><td>Loaded by the centre from its own copy, line by line, each with the centre's own citation. <strong>No TR content ships with this tool.</strong></td></tr>
+        <tr><td><strong>NTTC</strong> — National TVET Trainers Certificate</td><td>Recorded from the certificate itself: number, what it is in, issued on, valid until. The tool holds <strong>no validity period</strong> and works no expiry date out.</td></tr>
+        <tr><td>Which NTTC satisfies which TR requirement</td><td><strong>Not decided here.</strong> The registrar asserts it and the tool records the assertion with their name and date against it.</td></tr>
+        <tr><td>The submission bundle layout</td><td><strong>This tool's own working layout</strong>, held in one file. Not prescribed by TESDA. Check it against your own office's current requirements before submitting.</td></tr>
+        <tr><td>The document list</td><td>Four starting lines — a TR-aligned curriculum, a shop layout, a tools and equipment list and trainer NTTC proof — marked as <strong>this tool's own working list</strong>, unverified, and yours to edit.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What is <em>not</em> in this tool, deliberately</h2>
+    <div class="note">
+      <p><strong>No Training Regulation content.</strong> No competency units, no tools list, no trainer qualification text, for any qualification. See above.</p>
+      <p><strong>No circular, memorandum or order numbers.</strong> None are cited anywhere in this tool, because none could be stated with confidence.</p>
+      <p><strong>No fees, no processing timelines, no penalty figures.</strong> Not one. A registration fee, an inspection schedule and a processing time are set by TESDA and applied by your own Provincial or District Office. This tool asserts none of them, and does not ship a placeholder to be mistaken for one.</p>
+      <p><strong>No NTTC validity period.</strong> The expiry date comes off the certificate you are holding. The tool never calculates one.</p>
+      <p><strong>No prescribed packet structure.</strong> The folder layout and the four starting document lines are this tool's own, labelled as such in the interface, in the manifest, in the README and here.</p>
+      <p><strong>No verdict.</strong> Nothing here says a programme can or cannot be registered, and nothing here makes anybody compliant, certified or eligible. The gaps are facts about your own record against the requirements you loaded.</p>
+    </div>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o tesda-utpras-program-registration .
+./tesda-utpras-program-registration
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./tesda-utpras-program-registration -addr 127.0.0.1:8273 -data ~/utpras.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Training Regulation</strong>: fill in what the document is called and where your copy came from, then enter the units of competency, the tools and equipment lines and the trainer requirements from your own copy. There is a blank JSON template too, in <code>trdata/</code> and downloadable from that tab, if you would rather type the lists in a text editor.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds the centre's details, the programme, the loaded TR data, the trainers and their certificate numbers, the equipment counts and the document list. It is written with owner-only permissions and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Back it up by copying that one file.</p>
+    <p><strong>It holds trainers' names and NTTC numbers.</strong> That file is readable by whoever can read it on that machine, and by nobody else. No certificate, no curriculum and no layout drawing is ever uploaded or stored: each document on the list holds a <em>reference</em> to where the paper is kept, in the registrar's own words, and the tool never reads it. The downloaded manifest is named <code>utpras-bundle-manifest.txt</code> and carries no centre or trainer name in its filename.</p>
+    <p>Nothing leaves the machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to any TESDA system.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Ratio-aware equipment gaps</h3>
+        <p>Per-class and per-trainee lines, divided by your class size and rounded up, with the arithmetic shown. Quantities are exact to a thousandth of a unit — never binary floating point — so a reconciliation comes out the same every time.</p>
+      </div>
+      <div class="feat">
+        <h3>Units are never converted</h3>
+        <p>Count in grams against a line in kilos and the tool refuses to subtract one from the other and tells you so, instead of producing a number. The unit is your own word, carried beside every figure.</p>
+      </div>
+      <div class="feat">
+        <h3>NTTC against the whole programme</h3>
+        <p>Expired before lodging, valid at lodging but lapsing mid-programme, or no expiry recorded at all — three different answers, never one reassuring one.</p>
+      </div>
+      <div class="feat">
+        <h3>The registrar's assertion, recorded</h3>
+        <p>Which TR requirement each trainer is put forward for, who said so and when. The tool records the reading; it does not make it.</p>
+      </div>
+      <div class="feat">
+        <h3>Coverage, stated out loud</h3>
+        <p>Every area says how many requirements it had to check against and whether anything was checked. Nothing loaded reads as NOT CHECKED, never as no gaps.</p>
+      </div>
+      <div class="feat">
+        <h3>Every gap names its requirement</h3>
+        <p>The requirement text as loaded, where in the TR it is printed, the source stamp of the document it was entered from, and whether anybody has read it back.</p>
+      </div>
+      <div class="feat">
+        <h3>DRAFT until two confirmations</h3>
+        <p>The TR data read back against the document, and the document list checked against your own office's. Until both, the manifest says DRAFT and says why.</p>
+      </div>
+      <div class="feat">
+        <h3>A working bundle manifest</h3>
+        <p>Folder by folder, what is gathered and what is not, every equipment line with its count, and every gap with its basis. A sheet to carry to the office — the tool submits nothing.</p>
+      </div>
+      <div class="feat">
+        <h3>Stranded counts are reported</h3>
+        <p>A count held against a TR line that is no longer loaded answers nothing. It is reported as stranded rather than silently dropped.</p>
+      </div>
+    </div>
+
+    <h2>Where the numbers come from</h2>
+    <p>There is no rate, fee, threshold, deadline or slab anywhere in this tool, and that is deliberate: every figure a UTPRAS application turns on is either printed in the Training Regulation (which you load) or set by TESDA and applied by your own office (which this tool does not model). The only arithmetic the tool owns is the ratio division, the date comparisons and the quantity subtraction — all of them exact, all of them tested, and none of them asserting a requirement.</p>
+
+    <details class="assumptions">
+      <summary>Every choice this tool made, and what it rests on</summary>
+      <p><strong>Rounding up on a ratio.</strong> This tool's own choice, and the only safe direction: rounding down understates what the centre has to have, which is the error the tool exists to catch. Nineteen trainees at one item per five need four items.</p>
+      <p><strong>A certificate is valid through the whole of the day printed on it.</strong> This tool's own convention, and the ordinary reading of a "valid until" date. It is tested at the boundary: a certificate expiring on the lodging date still covers that date.</p>
+      <p><strong>The programme's last day as the second test.</strong> This tool's own choice, not a rule anybody published. A certificate that lapses mid-programme is reported as a fact — it covers the application and not the whole programme — not as a determination about what TESDA will accept.</p>
+      <p><strong>The bundle folder layout.</strong> This tool's own working layout. Six folders that make a pile of paper findable at a counter. Not prescribed by TESDA, held in one file so there is one place to change it, and labelled unverified everywhere it appears.</p>
+      <p><strong>The four starting document lines.</strong> This tool's own working list, taken from the four things the Open MSME catalog entry for this tool names. Not a TESDA checklist, not complete, and marked unverified until your registrar checks it against the office's own list.</p>
+      <p><strong>Quantities to a thousandth of a unit.</strong> This tool's own limit. Enough for "2.5 kg" and "0.25 L"; a TR line finer than that is refused rather than quietly rounded.</p>
+      <p><strong>What was not sourced, and is therefore absent.</strong> The prescribed UTPRAS document checklist, the application form, the registration fee, the inspection and processing timeline, the validity period of an NTTC, and the content of every Training Regulation. None of these are in this tool. Where a tool like this one would normally ship a plausible default, this one ships an empty field and a sentence saying who to ask.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>This is a working aid for assembling one packet.</strong> It is not legal advice, it is not a filing service, it submits nothing on your behalf, and it is connected to no TESDA system. It knows only what you typed in: a requirement nobody loaded cannot produce a gap, and a date typed wrongly stays wrong.</p>
+      <p>Confirm the Training Regulation against your own copy of the document, and confirm the document list, the bundle layout, the fees and the process with <strong>your own TESDA Provincial or District Office</strong>, before you act on anything here.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

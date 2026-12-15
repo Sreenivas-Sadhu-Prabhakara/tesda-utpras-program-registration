@@ -1,0 +1,66 @@
+{
+  "qualification": "",
+  "code": "",
+  "notes": "Fill this file in from YOUR OWN copy of the Training Regulation for the qualification you are registering. This tool ships no Training Regulation content and this template contains none: every line marked EXAMPLE below is a placeholder showing the shape, and must be deleted or replaced. The file will not load until 'qualification', 'source.document' and 'source.reference' are filled in. Replace this note with your own: which pages you typed each list from, and what is still missing.",
+  "source": {
+    "document": "",
+    "reference": "",
+    "promulgated": "",
+    "enteredBy": "",
+    "enteredOn": ""
+  },
+  "competencies": [
+    {
+      "code": "EXAMPLE",
+      "title": "EXAMPLE — replace with a unit of competency as printed in your TR",
+      "group": "EXAMPLE — the TR's own grouping of this unit, in its words",
+      "hours": 0,
+      "citation": "EXAMPLE — where in your TR this unit is printed"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "example-per-class",
+      "item": "EXAMPLE — an item written against the class as a whole",
+      "category": "equipment",
+      "quantity": "4",
+      "unit": "unit",
+      "per": "class",
+      "perTrainees": 0,
+      "citation": "EXAMPLE — where in your TR this line is printed",
+      "note": ""
+    },
+    {
+      "id": "example-per-trainees",
+      "item": "EXAMPLE — an item written as a ratio, e.g. one per five trainees",
+      "category": "equipment",
+      "quantity": "1",
+      "unit": "unit",
+      "per": "trainees",
+      "perTrainees": 5,
+      "citation": "EXAMPLE — where in your TR this line is printed",
+      "note": "A ratio line is the one centres get wrong: the printed quantity is small and looks met."
+    },
+    {
+      "id": "example-material",
+      "item": "EXAMPLE — a consumable written per trainee",
+      "category": "material",
+      "quantity": "2.5",
+      "unit": "kg",
+      "per": "trainees",
+      "perTrainees": 1,
+      "citation": "EXAMPLE — where in your TR this line is printed",
+      "note": "Quantities are exact to a thousandth of a unit. Nothing is converted between units."
+    }
+  ],
+  "trainerLines": [
+    {
+      "id": "example-trainer-requirement",
+      "text": "EXAMPLE — a trainer qualification as printed in your TR, word for word",
+      "citation": "EXAMPLE — where in your TR this requirement is printed"
+    }
+  ],
+  "confirmed": false,
+  "confirmedBy": "",
+  "confirmedOn": ""
+}

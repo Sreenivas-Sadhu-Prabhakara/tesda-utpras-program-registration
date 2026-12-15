@@ -1,0 +1,22 @@
+# the built binary
+/tesda-utpras-program-registration
+/tesda-utpras-program-registration.exe
+
+# the record — trainers' names and certificate numbers; never commit it
+*-data.json
+*-data.json.tmp-*
+utpras-bundle-manifest.txt
+
+# the centre's own filled-in TR files (the template is tracked, yours are not)
+trdata/*.json
+!trdata/TEMPLATE-training-regulation.json
+
+# scratch
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
